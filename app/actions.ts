@@ -22,7 +22,7 @@ function readFacets(form: FormData): { facets: Facet[]; evenings: string[] } {
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const validNeighborhood = (value: string) => (NEIGHBORHOODS as readonly string[]).includes(value);
+const validNeighborhood = (value: string) => NEIGHBORHOODS.includes(value);
 
 /** Emails a single-use link. Says nothing about whether the address already has a profile. */
 async function sendLink(email: string, pending?: PendingJoin): Promise<boolean> {

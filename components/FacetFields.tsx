@@ -1,4 +1,4 @@
-import { EVENINGS, FACETS, FACET_KINDS, NEIGHBORHOODS, type Facet } from "@/lib/facets";
+import { EVENINGS, FACETS, FACET_KINDS, NEIGHBORHOOD_GROUPS, type Facet } from "@/lib/facets";
 
 type Props = { facets?: Facet[]; evenings?: string[]; neighborhood?: string; about?: string };
 
@@ -36,7 +36,7 @@ export function FacetFields({ facets = [], evenings = [], neighborhood = "", abo
         <span>Neighborhood</span>
         <select name="neighborhood" defaultValue={neighborhood} required>
           <option value="" disabled>Choose one</option>
-          {NEIGHBORHOODS.map((n) => <option key={n}>{n}</option>)}
+          {NEIGHBORHOOD_GROUPS.map((g) => <optgroup key={g.label} label={g.label}>{g.options.map((n) => <option key={n}>{n}</option>)}</optgroup>)}
         </select>
       </label>
       <label className="field">

@@ -182,20 +182,20 @@ function seedIfEmpty() {
 
   const people: [string, string, string, string[], string[], string[]][] = [
     // name, neighborhood, about, practice, world, interest
-    ["Hannah Host", "Old Town", "I host the Old Town tables.", ["Meditation", "Journaling"], ["Hospitality"], ["Cooking", "Music"]],
-    ["Maya R.", "Old Town", "Interiors by day, a sitting practice by morning.", ["Meditation", "Astrology"], ["Design"], ["Interior design", "Style", "Art"]],
-    ["Jonas K.", "Riverside", "Engineer who found breathwork after burnout.", ["Breathwork", "Meditation"], ["Technology"], ["Hiking", "Music"]],
-    ["Priya S.", "Old Town", "Doctor, yoga teacher on Sundays.", ["Yoga", "Meditation"], ["Medicine"], ["Cooking", "Reading"]],
+    ["Hannah Host", "West Village", "I host the West Village tables.", ["Meditation", "Journaling"], ["Hospitality"], ["Cooking", "Music"]],
+    ["Maya R.", "West Village", "Interiors by day, a sitting practice by morning.", ["Meditation", "Astrology"], ["Design"], ["Interior design", "Style", "Art"]],
+    ["Jonas K.", "Williamsburg", "Engineer who found breathwork after burnout.", ["Breathwork", "Meditation"], ["Technology"], ["Hiking", "Music"]],
+    ["Priya S.", "West Village", "Doctor, yoga teacher on Sundays.", ["Yoga", "Meditation"], ["Medicine"], ["Cooking", "Reading"]],
     ["Elena V.", "Midtown", "Stylist. Tarot and long walks.", ["Astrology", "Time in nature"], ["Fashion"], ["Style", "Interior design", "Travel"]],
-    ["Tomas G.", "Northside", "Founder learning to slow down.", ["Meditation", "Journaling"], ["Founder", "Technology"], ["Running", "Reading"]],
-    ["Aiko N.", "Riverside", "Architect. Sound baths changed my year.", ["Sound healing", "Meditation"], ["Design"], ["Interior design", "Photography", "Art"]],
+    ["Tomas G.", "Upper West Side", "Founder learning to slow down.", ["Meditation", "Journaling"], ["Founder", "Technology"], ["Running", "Reading"]],
+    ["Aiko N.", "Williamsburg", "Architect. Sound baths changed my year.", ["Sound healing", "Meditation"], ["Design"], ["Interior design", "Photography", "Art"]],
     ["Daniel O.", "Midtown", "Works in finance, prays every morning.", ["Prayer", "Journaling"], ["Finance"], ["Running", "Film"]],
-    ["Leila H.", "Old Town", "Gallery director with a breath practice.", ["Breathwork", "Yoga"], ["Arts"], ["Art", "Interior design", "Travel"]],
-    ["Sam W.", "Eastgate", "Teacher. Happiest in the woods.", ["Time in nature", "Meditation"], ["Education"], ["Hiking", "Gardening"]],
-    ["Ines C.", "Northside", "Lawyer who reads the mystics.", ["Prayer", "Meditation"], ["Law"], ["Reading", "Film"]],
-    ["Noah B.", "Riverside", "Product designer, new to the city.", ["Yoga", "Journaling"], ["Design", "Technology"], ["Style", "Music", "Photography"]],
+    ["Leila H.", "West Village", "Gallery director with a breath practice.", ["Breathwork", "Yoga"], ["Arts"], ["Art", "Interior design", "Travel"]],
+    ["Sam W.", "Astoria", "Teacher. Happiest in the woods.", ["Time in nature", "Meditation"], ["Education"], ["Hiking", "Gardening"]],
+    ["Ines C.", "Upper West Side", "Lawyer who reads the mystics.", ["Prayer", "Meditation"], ["Law"], ["Reading", "Film"]],
+    ["Noah B.", "Williamsburg", "Product designer, new to the city.", ["Yoga", "Journaling"], ["Design", "Technology"], ["Style", "Music", "Photography"]],
     ["Zara M.", "Midtown", "Fashion buyer, astrology on the side.", ["Astrology", "Sound healing"], ["Fashion"], ["Style", "Travel", "Art"]],
-    ["Owen T.", "Eastgate", "Chef. Cooking is the practice.", ["Time in nature", "Breathwork"], ["Hospitality"], ["Cooking", "Gardening"]],
+    ["Owen T.", "Astoria", "Chef. Cooking is the practice.", ["Time in nature", "Breathwork"], ["Hospitality"], ["Cooking", "Gardening"]],
   ];
   const evenings = ["Tue", "Wed", "Thu", "Sat"];
 
@@ -232,14 +232,14 @@ function seedIfEmpty() {
     members.forEach((m) => run("INSERT INTO bookings (dinner_id, member_id) VALUES (?, ?)", dinnerId, m));
 
   // One past dinner, so the "see again" loop has something in it.
-  const past = dinner("The first table", "Design and stillness", "Luca's Kitchen", "Old Town", -3, "completed");
+  const past = dinner("The first table", "Design and stillness", "Luca's Kitchen", "West Village", -3, "completed");
   book(past, [maya, aiko, leila, elena, noah, priya, jonas, zara]);
   seatDinner(past);
   for (const from of [aiko, leila, noah]) run("INSERT INTO see_again (dinner_id, from_member, to_member) VALUES (?, ?, ?)", past, from, maya);
   run("INSERT INTO see_again (dinner_id, from_member, to_member) VALUES (?, ?, ?)", past, aiko, leila);
   run("INSERT INTO see_again (dinner_id, from_member, to_member) VALUES (?, ?, ?)", past, leila, aiko);
 
-  const next = dinner("Midweek table", "Work, rest and what's in between", "The Garden Room", "Old Town", 5, "open");
+  const next = dinner("Midweek table", "Work, rest and what's in between", "The Garden Room", "West Village", 5, "open");
   book(next, [jonas, priya, tomas, daniel, sam, ines, aiko, leila, zara, elena]);
   dinner("Weekend long table", "Style as a practice", "Atelier Nine", "Midtown", 12, "open");
 }

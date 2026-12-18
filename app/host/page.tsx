@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createDinner } from "../actions";
 import { all, type Dinner } from "@/lib/db";
-import { NEIGHBORHOODS } from "@/lib/facets";
+import { NEIGHBORHOOD_GROUPS } from "@/lib/facets";
 import { formatWhen } from "@/lib/format";
 import { requireHost } from "@/lib/session";
 
@@ -39,7 +39,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ e
           <label className="field"><span>Theme</span><input name="theme" maxLength={120} placeholder="The overlap this table is about" /></label>
           <label className="field"><span>Venue</span><input name="venue" required maxLength={80} /></label>
           <label className="field"><span>Neighborhood</span>
-            <select name="neighborhood" required defaultValue=""><option value="" disabled>Choose one</option>{NEIGHBORHOODS.map((n) => <option key={n}>{n}</option>)}</select>
+            <select name="neighborhood" required defaultValue=""><option value="" disabled>Choose one</option>{NEIGHBORHOOD_GROUPS.map((g) => <optgroup key={g.label} label={g.label}>{g.options.map((n) => <option key={n}>{n}</option>)}</optgroup>)}</select>
           </label>
           <label className="field"><span>Date and time</span><input name="starts_at" type="datetime-local" required /></label>
           <div className="pair">

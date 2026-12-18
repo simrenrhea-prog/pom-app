@@ -37,14 +37,12 @@ Fly.io. The included `Dockerfile` works on all three. Hosts with no disk (Vercel
 A production database starts empty: no demo members or dinners. Join with your host address, then create
 the first dinner from the Host page.
 
-Before opening to members, replace the placeholder neighborhoods in `lib/facets.ts` with your city's.
-
 ## Where things are
 
 - `lib/matching.ts`: overlap scoring and the table-seating algorithm.
 - `lib/db.ts`: schema, queries and demo data.
 - `lib/auth.ts`, `lib/mail.ts`, `lib/session.ts`: sign-in links, email delivery and the session cookie.
-- `lib/facets.ts`: the facet lists, evenings and neighborhoods. Edit these to fit your city.
+- `lib/facets.ts`: the facet lists, evenings and neighborhoods. The neighborhoods are New York's.
 - `app/actions.ts`: everything that changes data (join, book, see again, host actions).
 - `app/`: the pages.
 
