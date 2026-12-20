@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
-import type { Facet } from "./facets";
+import { FACET_KINDS, type Facet } from "./facets";
 import { pairKey, proposeTables, type Profile } from "./matching";
 
 type Global = typeof globalThis & { __pomDb?: DatabaseSync };
@@ -115,7 +115,9 @@ export type Dinner = {
 };
 
 export function facetsOf(memberId: number): Facet[] {
-  return all<Facet>("SELECT kind, value FROM member_facets WHERE member_id = ? ORDER BY kind, value", memberId);
+  // Answers saved under an earlier set of questions stay in the table but are no longer shown.
+  const kinds = new Set<string>(FACET_KINDS);
+  return all<Facet>("SELECT kind, value FROM member_facets WHERE member_id = ? ORDER BY kind, value", memberId).filter((f) => kinds.has(f.kind));
 }
 
 export function profilesOf(memberIds: number[]): Profile[] {
@@ -180,37 +182,31 @@ function seedIfEmpty() {
   const count = one<{ n: number }>("SELECT COUNT(*) AS n FROM members");
   if (count && count.n > 0) return;
 
-  const people: [string, string, string, string[], string[], string[]][] = [
-    // name, neighborhood, about, practice, world, interest
-    ["Hannah Host", "West Village", "I host the West Village tables.", ["Meditation", "Journaling"], ["Hospitality"], ["Cooking", "Music"]],
-    ["Maya R.", "West Village", "Interiors by day, a sitting practice by morning.", ["Meditation", "Astrology"], ["Design"], ["Interior design", "Style", "Art"]],
-    ["Jonas K.", "Williamsburg", "Engineer who found breathwork after burnout.", ["Breathwork", "Meditation"], ["Technology"], ["Hiking", "Music"]],
-    ["Priya S.", "West Village", "Doctor, yoga teacher on Sundays.", ["Yoga", "Meditation"], ["Medicine"], ["Cooking", "Reading"]],
-    ["Elena V.", "Midtown", "Stylist. Tarot and long walks.", ["Astrology", "Time in nature"], ["Fashion"], ["Style", "Interior design", "Travel"]],
-    ["Tomas G.", "Upper West Side", "Founder learning to slow down.", ["Meditation", "Journaling"], ["Founder", "Technology"], ["Running", "Reading"]],
-    ["Aiko N.", "Williamsburg", "Architect. Sound baths changed my year.", ["Sound healing", "Meditation"], ["Design"], ["Interior design", "Photography", "Art"]],
-    ["Daniel O.", "Midtown", "Works in finance, prays every morning.", ["Prayer", "Journaling"], ["Finance"], ["Running", "Film"]],
-    ["Leila H.", "West Village", "Gallery director with a breath practice.", ["Breathwork", "Yoga"], ["Arts"], ["Art", "Interior design", "Travel"]],
-    ["Sam W.", "Astoria", "Teacher. Happiest in the woods.", ["Time in nature", "Meditation"], ["Education"], ["Hiking", "Gardening"]],
-    ["Ines C.", "Upper West Side", "Lawyer who reads the mystics.", ["Prayer", "Meditation"], ["Law"], ["Reading", "Film"]],
-    ["Noah B.", "Williamsburg", "Product designer, new to the city.", ["Yoga", "Journaling"], ["Design", "Technology"], ["Style", "Music", "Photography"]],
-    ["Zara M.", "Midtown", "Fashion buyer, astrology on the side.", ["Astrology", "Sound healing"], ["Fashion"], ["Style", "Travel", "Art"]],
-    ["Owen T.", "Astoria", "Chef. Cooking is the practice.", ["Time in nature", "Breathwork"], ["Hospitality"], ["Cooking", "Gardening"]],
+  const people: [string, string, string, string[]][] = [
+    // name, neighborhood, about, curious about
+    ["Hannah Host", "West Village", "I host the dinners.", ["Synchronicity", "Meditation", "Consciousness"]],
+    ["Maya R.", "West Village", "Designer who keeps a list of coincidences.", ["Synchronicity", "Coincidence", "Intuition"]],
+    ["Jonas K.", "Williamsburg", "Engineer, sceptical and curious in equal parts.", ["The science of it all", "Consciousness", "Meditation"]],
+    ["Priya S.", "West Village", "Doctor interested in what the mind does to the body.", ["The subconscious mind", "Mindfulness", "Meditation"]],
+    ["Elena V.", "Midtown", "Stylist. Trusts her gut more every year.", ["Intuition", "Manifestation", "Dreams"]],
+    ["Tomas G.", "Upper West Side", "Founder who wants to know if manifestation is just focus.", ["Manifestation", "The science of it all", "The subconscious mind"]],
+    ["Aiko N.", "Williamsburg", "Architect with a dream journal.", ["Dreams", "Consciousness", "The nature of reality"]],
+    ["Daniel O.", "Midtown", "Works in finance, thinks a lot about probability.", ["Coincidence", "The science of it all", "The unexplained"]],
+    ["Leila H.", "West Village", "Gallery director. Collects strange stories.", ["The unexplained", "Synchronicity", "Intuition"]],
+    ["Sam W.", "Astoria", "Teacher with a daily sitting practice.", ["Mindfulness", "Meditation", "Consciousness"]],
+    ["Ines C.", "Upper West Side", "Lawyer who reads philosophy of mind.", ["Consciousness", "The nature of reality", "The science of it all"]],
+    ["Noah B.", "Williamsburg", "New to the city and to all of this.", ["Manifestation", "Mindfulness", "Intuition"]],
+    ["Zara M.", "Midtown", "Buyer. Too many coincidences to ignore.", ["Coincidence", "Synchronicity", "Manifestation"]],
+    ["Owen T.", "Astoria", "Chef who wonders where hunches come from.", ["Intuition", "The subconscious mind", "Dreams"]],
   ];
-  const evenings = ["Tue", "Wed", "Thu", "Sat"];
 
-  const ids = people.map(([name, neighborhood, about, practice, world, interest], i) => {
+  const ids = people.map(([name, neighborhood, about, curious], i) => {
     const email = `${name.split(" ")[0].toLowerCase()}@example.com`;
     const id = Number(
       run("INSERT INTO members (name, email, neighborhood, about, is_host) VALUES (?, ?, ?, ?, ?)", name, email, neighborhood, about, i === 0 ? 1 : 0)
         .lastInsertRowid,
     );
-    const facets: Facet[] = [
-      ...practice.map((value) => ({ kind: "practice" as const, value })),
-      ...world.map((value) => ({ kind: "world" as const, value })),
-      ...interest.map((value) => ({ kind: "interest" as const, value })),
-    ];
-    setFacets(id, facets, evenings.filter((_, j) => (i + j) % 3 !== 0));
+    setFacets(id, curious.map((value) => ({ kind: "curious" as const, value })), []);
     return id;
   });
   const [host, maya, jonas, priya, elena, tomas, aiko, daniel, leila, sam, ines, noah, zara] = ids;
@@ -232,14 +228,14 @@ function seedIfEmpty() {
     members.forEach((m) => run("INSERT INTO bookings (dinner_id, member_id) VALUES (?, ?)", dinnerId, m));
 
   // One past dinner, so the "see again" loop has something in it.
-  const past = dinner("The first table", "Design and stillness", "Luca's Kitchen", "West Village", -3, "completed");
+  const past = dinner("The first dinner", "Is a coincidence ever just a coincidence?", "Luca's Kitchen", "West Village", -3, "completed");
   book(past, [maya, aiko, leila, elena, noah, priya, jonas, zara]);
   seatDinner(past);
   for (const from of [aiko, leila, noah]) run("INSERT INTO see_again (dinner_id, from_member, to_member) VALUES (?, ?, ?)", past, from, maya);
   run("INSERT INTO see_again (dinner_id, from_member, to_member) VALUES (?, ?, ?)", past, aiko, leila);
   run("INSERT INTO see_again (dinner_id, from_member, to_member) VALUES (?, ?, ?)", past, leila, aiko);
 
-  const next = dinner("Midweek table", "Work, rest and what's in between", "The Garden Room", "West Village", 5, "open");
+  const next = dinner("The science of manifestation", "What the subconscious mind does with an intention", "The Garden Room", "West Village", 5, "open");
   book(next, [jonas, priya, tomas, daniel, sam, ines, aiko, leila, zara, elena]);
-  dinner("Weekend long table", "Style as a practice", "Atelier Nine", "Midtown", 12, "open");
+  dinner("Synchronicity", "The improbable things that happen to us", "Atelier Nine", "Midtown", 12, "open");
 }

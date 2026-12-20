@@ -15,7 +15,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ e
   return (
     <>
       <p className="eyebrow">Host</p>
-      <h1>Tables</h1>
+      <h1>Dinners</h1>
       <p className="meta">{members} members</p>
       <table className="list">
         <thead><tr><th>Dinner</th><th>When</th><th>Booked</th><th>Status</th></tr></thead>
@@ -36,7 +36,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ e
         {error ? <p className="notice error" role="alert">Add a title, venue, neighborhood and date.</p> : null}
         <form action={createDinner} className="form">
           <label className="field"><span>Title</span><input name="title" required maxLength={80} /></label>
-          <label className="field"><span>Theme</span><input name="theme" maxLength={120} placeholder="The overlap this table is about" /></label>
+          <label className="field"><span>Topic</span><input name="theme" maxLength={120} placeholder="The question this dinner explores" /></label>
           <label className="field"><span>Venue</span><input name="venue" required maxLength={80} /></label>
           <label className="field"><span>Neighborhood</span>
             <select name="neighborhood" required defaultValue=""><option value="" disabled>Choose one</option>{NEIGHBORHOOD_GROUPS.map((g) => <optgroup key={g.label} label={g.label}>{g.options.map((n) => <option key={n}>{n}</option>)}</optgroup>)}</select>

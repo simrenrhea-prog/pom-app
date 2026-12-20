@@ -1,19 +1,12 @@
-// The three kinds of facet a member describes themselves with.
+// What a member says they're curious about. Tables are seated by what guests have in common here.
 export const FACETS = {
-  practice: {
-    label: "Your practice",
-    hint: "The constant facet: what your inner life looks like.",
-    options: ["Meditation", "Yoga", "Breathwork", "Prayer", "Journaling", "Astrology", "Sound healing", "Time in nature"],
-  },
-  world: {
-    label: "Your world",
-    hint: "Where you spend your working life.",
-    options: ["Design", "Fashion", "Technology", "Finance", "Medicine", "Law", "Education", "Arts", "Hospitality", "Founder"],
-  },
-  interest: {
-    label: "Your interests",
-    hint: "What you'd happily talk about for an evening.",
-    options: ["Interior design", "Style", "Cooking", "Hiking", "Music", "Reading", "Art", "Travel", "Running", "Gardening", "Film", "Photography"],
+  curious: {
+    label: "What are you curious about?",
+    hint: "Choose as many as you like. No beliefs or experience required.",
+    options: [
+      "Manifestation", "Mindfulness", "Meditation", "Synchronicity", "Intuition", "Consciousness",
+      "The subconscious mind", "The nature of reality", "Coincidence", "The unexplained", "Dreams", "The science of it all",
+    ],
   },
 } as const;
 

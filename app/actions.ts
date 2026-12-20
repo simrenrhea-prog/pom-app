@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { all, one, run, seatDinner, setFacets, transaction, type Dinner } from "@/lib/db";
-import { EVENINGS, FACETS, FACET_KINDS, NEIGHBORHOODS, type Facet } from "@/lib/facets";
+import { FACETS, FACET_KINDS, NEIGHBORHOODS, type Facet } from "@/lib/facets";
 import { consumeToken, issueToken, type PendingJoin } from "@/lib/auth";
 import { baseUrl, mailMode, sendSignInLink } from "@/lib/mail";
 import { endSession, requireHost, requireMember, startSession } from "@/lib/session";
@@ -16,9 +16,7 @@ function readFacets(form: FormData): { facets: Facet[]; evenings: string[] } {
     const allowed = new Set<string>(FACETS[kind].options);
     for (const value of form.getAll(kind)) if (allowed.has(String(value))) facets.push({ kind, value: String(value) });
   }
-  const days = new Set<string>(EVENINGS);
-  const evenings = form.getAll("evening").map(String).filter((d) => days.has(d));
-  return { facets, evenings };
+  return { facets, evenings: [] };
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -44,7 +42,7 @@ export async function join(form: FormData) {
   const { facets, evenings } = readFacets(form);
 
   if (!name || !EMAIL.test(email) || !validNeighborhood(neighborhood)) redirect("/join?error=details");
-  if (!facets.some((f) => f.kind === "practice")) redirect("/join?error=practice");
+  if (facets.length === 0) redirect("/join?error=curious");
 
   // The profile is created when the link is confirmed. An address that already has one gets a sign-in link.
   const exists = one("SELECT 1 FROM members WHERE email = ?", email);
@@ -91,7 +89,7 @@ export async function updateProfile(form: FormData) {
   const neighborhood = text(form, "neighborhood", 60);
   const about = text(form, "about", 400);
   const { facets, evenings } = readFacets(form);
-  if (!validNeighborhood(neighborhood) || !facets.some((f) => f.kind === "practice")) redirect("/profile?error=1");
+  if (!validNeighborhood(neighborhood) || facets.length === 0) redirect("/profile?error=1");
   transaction(() => {
     run("UPDATE members SET neighborhood = ?, about = ? WHERE id = ?", neighborhood, about, member.id);
     setFacets(member.id, facets, evenings);

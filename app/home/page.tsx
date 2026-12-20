@@ -39,7 +39,7 @@ export default async function Home() {
 
   return (
     <>
-      <p className="eyebrow">The tables</p>
+      <p className="eyebrow">The dinners</p>
       <h1>Welcome back, <em>{firstName(member.name)}</em></h1>
 
       {toAnswer.length > 0 ? (
@@ -51,16 +51,16 @@ export default async function Home() {
 
       {mine.length > 0 ? (
         <section>
-          <h2>Your tables</h2>
+          <h2>Your dinners</h2>
           <ul className="rows">{mine.map((d) => <DinnerRow key={d.id} d={d} flag="You’re booked" />)}</ul>
         </section>
       ) : null}
 
       <section>
-        <h2>Open tables</h2>
+        <h2>Coming up</h2>
         {open.length > 0
           ? <ul className="rows">{open.map((d) => <DinnerRow key={d.id} d={d} flag={d.taken >= d.capacity ? "Full" : `${d.capacity - d.taken} seats left`} />)}</ul>
-          : <p className="empty">No other tables are open right now.</p>}
+          : <p className="empty">The next dinner hasn’t been announced yet. We hold one a month.</p>}
       </section>
     </>
   );

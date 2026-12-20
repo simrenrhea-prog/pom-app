@@ -1,7 +1,7 @@
 # Probability of Magic
 
-A first working version of the PoM web app: member profiles built from facets, dinners with booking,
-overlap-based seating for hosts, and the private "see again" loop that forms each member's circle.
+A first working version of the PoM web app: a monthly dinner series. Members say what they are curious about, book a seat at a dinner,
+hosts seat tables by shared curiosity, and there is a private "see again" loop that forms each member's circle.
 
 ## Run it
 

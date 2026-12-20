@@ -42,7 +42,7 @@ export default async function HostDinner({ params }: { params: Promise<{ id: str
 
       {dinner.status === "open" ? (
         <div className="actions">
-          <form action={proposeSeating}><input type="hidden" name="dinner" value={dinner.id} /><button className="button" disabled={guests.length === 0}>{seated ? "Re-seat by overlap" : "Seat by overlap"}</button></form>
+          <form action={proposeSeating}><input type="hidden" name="dinner" value={dinner.id} /><button className="button" disabled={guests.length === 0}>{seated ? "Re-seat by shared curiosity" : "Seat by shared curiosity"}</button></form>
           <form action={completeDinner}><input type="hidden" name="dinner" value={dinner.id} /><button className="button ghost" disabled={guests.length === 0}>Mark as completed</button></form>
         </div>
       ) : (

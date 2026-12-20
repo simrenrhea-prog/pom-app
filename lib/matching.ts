@@ -2,9 +2,7 @@ import type { Facet, FacetKind } from "./facets";
 
 export type Profile = { id: number; facets: Facet[] };
 
-// A shared practice or interest counts for more than a shared profession:
-// the idea is people from different worlds who share an inner life.
-const WEIGHT: Record<FacetKind, number> = { practice: 2, interest: 2, world: 1 };
+const WEIGHT: Record<FacetKind, number> = { curious: 1 };
 const ALREADY_MET_PENALTY = 4;
 
 export function sharedFacets(a: Profile, b: Profile): Facet[] {

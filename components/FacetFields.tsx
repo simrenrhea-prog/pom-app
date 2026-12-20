@@ -1,9 +1,9 @@
-import { EVENINGS, FACETS, FACET_KINDS, NEIGHBORHOOD_GROUPS, type Facet } from "@/lib/facets";
+import { FACETS, FACET_KINDS, NEIGHBORHOOD_GROUPS, type Facet } from "@/lib/facets";
 
-type Props = { facets?: Facet[]; evenings?: string[]; neighborhood?: string; about?: string };
+type Props = { facets?: Facet[]; neighborhood?: string; about?: string };
 
 /** The shared profile fields used by both the join form and the profile editor. */
-export function FacetFields({ facets = [], evenings = [], neighborhood = "", about = "" }: Props) {
+export function FacetFields({ facets = [], neighborhood = "", about = "" }: Props) {
   const has = (kind: string, value: string) => facets.some((f) => f.kind === kind && f.value === value);
   return (
     <>
@@ -21,17 +21,6 @@ export function FacetFields({ facets = [], evenings = [], neighborhood = "", abo
           </div>
         </fieldset>
       ))}
-      <fieldset>
-        <legend>Evenings you’re usually free</legend>
-        <div className="chips">
-          {EVENINGS.map((day) => (
-            <label key={day} className="chip">
-              <input type="checkbox" name="evening" value={day} defaultChecked={evenings.includes(day)} />
-              <span>{day}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
       <label className="field">
         <span>Neighborhood</span>
         <select name="neighborhood" defaultValue={neighborhood} required>
@@ -41,7 +30,7 @@ export function FacetFields({ facets = [], evenings = [], neighborhood = "", abo
       </label>
       <label className="field">
         <span>In your own words</span>
-        <textarea name="about" rows={3} maxLength={400} defaultValue={about} placeholder="What does your inner life look like right now?" />
+        <textarea name="about" rows={3} maxLength={400} defaultValue={about} placeholder="A question you keep coming back to, or a coincidence you can’t explain." />
       </label>
     </>
   );

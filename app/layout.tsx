@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Probability of Magic",
-  description: "In-person connection for multifaceted people.",
+  description: "A monthly dinner series in New York for curious minds. Each dinner explores a different question: manifestation, synchronicity, intuition, consciousness and the unexplained.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

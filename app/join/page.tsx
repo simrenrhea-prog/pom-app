@@ -5,7 +5,7 @@ import { currentMember } from "@/lib/session";
 
 const ERRORS: Record<string, string> = {
   details: "Please add your name, a valid email and your neighborhood.",
-  practice: "Choose at least one practice, so we can seat you well.",
+  curious: "Choose at least one thing you’re curious about, so we can seat you well.",
   mail: "We couldn’t send the confirmation email just now. Please try again in a few minutes.",
 };
 
@@ -15,8 +15,8 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ e
   return (
     <div className="narrow">
       <p className="eyebrow">Join</p>
-      <h1>Tell us your facets</h1>
-      <p className="lede">This is what we use to seat you. Guests at your table see your first name and facets. Your email is shared only with mutual matches.</p>
+      <h1>Come <em>curious</em></h1>
+      <p className="lede">Tell us what you’re curious about and we’ll seat you with people who wonder about the same things. Guests at your table see your first name and what you chose. Your email is shared only with mutual matches.</p>
       {error && ERRORS[error] ? <p className="notice error" role="alert">{ERRORS[error]}</p> : null}
       <form action={join} className="form">
         <label className="field"><span>Name</span><input name="name" required maxLength={80} autoComplete="name" /></label>

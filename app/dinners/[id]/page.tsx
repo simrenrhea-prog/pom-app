@@ -58,7 +58,7 @@ export default async function DinnerPage({ params, searchParams }: { params: Pro
             </>
           ) : seatsLeft > 0 ? (
             <form action={book}><input type="hidden" name="dinner" value={dinner.id} /><button className="button">Book a seat</button></form>
-          ) : <p className="notice">This table is full.</p>}
+          ) : <p className="notice">This dinner is full.</p>}
         </section>
       ) : me ? (
         <section>
