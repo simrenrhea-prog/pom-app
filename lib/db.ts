@@ -85,6 +85,7 @@ export function db(): DatabaseSync {
     if (!cols.has("venue_url")) conn.exec("ALTER TABLE dinners ADD COLUMN venue_url TEXT NOT NULL DEFAULT ''");
     g.__pomDb = conn;
     seedIfEmpty();
+    addFirstDinner();
   }
   return g.__pomDb;
 }
@@ -174,6 +175,21 @@ export function circleOf(memberId: number) {
      JOIN members m ON m.id = mine.to_member
      WHERE mine.from_member = ? ORDER BY m.name`,
     memberId,
+  );
+}
+
+/** Adds the January 2027 dinner once. A settings row records that it ran, so editing or removing the dinner sticks. */
+function addFirstDinner() {
+  if (process.env.NODE_ENV !== "production" || one("SELECT 1 FROM settings WHERE key = 'dinner_2027_01'")) return;
+  run("INSERT INTO settings (key, value) VALUES ('dinner_2027_01', 'added')");
+  run(
+    "INSERT INTO dinners (title, venue, venue_url, details, neighborhood, starts_at, capacity, price_cents) VALUES (?, ?, ?, ?, ?, ?, 64, 0)",
+    "Our monthly Probability of Magic salon dinner series",
+    "Cathédrale",
+    "https://moxyeastvillage.com/cathedrale/",
+    "Order what you like, or come for the drinks and conversation.",
+    "East Village",
+    new Date(2027, 0, 13, 19, 0).toISOString(),
   );
 }
 
