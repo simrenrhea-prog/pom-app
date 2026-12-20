@@ -59,7 +59,7 @@ export default async function DinnerPage({ params, searchParams }: { params: Pro
             </>
           ) : seatsLeft > 0 ? (
             <form action={book}><input type="hidden" name="dinner" value={dinner.id} /><button className="button">{dinner.price_cents === 0 ? "Save me a seat" : "Book a seat"}</button></form>
-          ) : <p className="notice">This dinner is full.</p>}
+          ) : <p className="notice">This salon is full.</p>}
         </section>
       ) : me ? (
         <section>
@@ -89,7 +89,7 @@ export default async function DinnerPage({ params, searchParams }: { params: Pro
           </form>
           {mutual.size > 0 ? <p><Link href="/connections">See your circle</Link></p> : null}
         </section>
-      ) : <p className="notice">This dinner has already happened.</p>}
+      ) : <p className="notice">This salon has already happened.</p>}
     </div>
   );
 }

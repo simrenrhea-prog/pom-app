@@ -12,7 +12,7 @@ export function FacetFields({ facets = [], neighborhood = "", about = "" }: Prop
           <legend>{FACETS[kind].label}</legend>
           <p className="hint">{FACETS[kind].hint}</p>
           <div className="chips">
-            {FACETS[kind].options.map((value) => (
+            {[...FACETS[kind].options, ...facets.filter((f) => f.kind === kind && !(FACETS[kind].options as readonly string[]).includes(f.value)).map((f) => f.value)].map((value) => (
               <label key={value} className="chip">
                 <input type="checkbox" name={kind} value={value} defaultChecked={has(kind, value)} />
                 <span>{value}</span>

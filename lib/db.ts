@@ -86,6 +86,7 @@ export function db(): DatabaseSync {
     g.__pomDb = conn;
     seedIfEmpty();
     addFirstDinner();
+    renameFirstDinner();
   }
   return g.__pomDb;
 }
@@ -184,13 +185,20 @@ function addFirstDinner() {
   run("INSERT INTO settings (key, value) VALUES ('dinner_2027_01', 'added')");
   run(
     "INSERT INTO dinners (title, venue, venue_url, details, neighborhood, starts_at, capacity, price_cents) VALUES (?, ?, ?, ?, ?, ?, 64, 0)",
-    "Our monthly Probability of Magic salon dinner series",
+    "The January Salon",
     "Cathédrale",
     "https://moxyeastvillage.com/cathedrale/",
     "Order what you like, or come for the drinks and conversation.",
     "East Village",
     new Date(2027, 0, 13, 19, 0).toISOString(),
   );
+}
+
+/** Renames the January 2027 event once, and only if a host hasn't already given it another title. */
+function renameFirstDinner() {
+  if (one("SELECT 1 FROM settings WHERE key = 'dinner_2027_01_title'")) return;
+  run("INSERT INTO settings (key, value) VALUES ('dinner_2027_01_title', 'renamed')");
+  run("UPDATE dinners SET title = 'The January Salon' WHERE title = 'Our monthly Probability of Magic salon dinner series'");
 }
 
 // ---------- demo data ----------

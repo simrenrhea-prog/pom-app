@@ -4,8 +4,9 @@ export const FACETS = {
     label: "What are you curious about?",
     hint: "Choose as many as you like. No beliefs or experience required.",
     options: [
-      "Manifestation", "Mindfulness", "Meditation", "Synchronicity", "Intuition", "Consciousness",
-      "The subconscious mind", "The nature of reality", "Coincidence", "The unexplained", "Dreams", "The science of it all",
+      "Synchronicity", "Coincidence", "Consciousness", "The subconscious mind", "Psychology", "Human behavior",
+      "Intuition", "Perception", "Manifestation", "The nature of reality", "Philosophy", "Science",
+      "The unexplained", "Dreams", "Meditation",
     ],
   },
 } as const;

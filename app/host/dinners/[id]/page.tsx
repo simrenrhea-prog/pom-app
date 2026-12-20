@@ -74,7 +74,7 @@ export default async function HostDinner({ params, searchParams }: { params: Pro
 
       {dinner.status === "open" ? (
         <section className="narrow">
-          <h2>Edit this dinner</h2>
+          <h2>Edit this salon</h2>
           {error ? <p className="notice error" role="alert">Add a title, venue, neighborhood and date.</p> : null}
           <form action={updateDinner} className="form">
             <input type="hidden" name="dinner" value={dinner.id} />

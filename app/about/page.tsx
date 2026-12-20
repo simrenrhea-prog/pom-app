@@ -1,49 +1,53 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "About us · Probability of Magic" };
-
-const TOPICS = ["Manifestation", "Synchronicity", "Intuition", "Consciousness", "The subconscious mind", "The nature of reality", "The unexplained"];
+export const metadata: Metadata = { title: "About · Probability of Magic" };
 
 export default function About() {
   return (
     <>
-      <p className="eyebrow">About us</p>
+      <p className="eyebrow">About</p>
       <div className="story">
+        <h1 className="statement">There is a kind of conversation most of us rarely get to have.</h1>
         <p className="lede">
-          Ever find yourself wondering if there’s more to life than meets the eye? Have you experienced a coincidence that
-          felt almost impossible, questioned how manifestation works, or found yourself fascinated by consciousness,
-          intuition and the unexplained?
+          The one about the coincidence you still can’t explain. About where intuition comes from, what the mind does
+          without telling us, and whether the improbable is as improbable as it looks.
         </p>
-        <p className="lede"><em>We have, too.</em></p>
+        <p className="lede"><em>We wanted a table for it.</em></p>
         <div className="prose">
           <p>
-            Probability of Magic is a monthly dinner for like-minded, curious people, and a place to explore some of life’s
-            more interesting questions.
+            Probability of Magic is a society for the endlessly curious, which meets once a month over dinner in New
+            York. Each salon takes one subject, from
+            synchronicity and consciousness to psychology, perception and the nature of reality, and gives it the time
+            a good question deserves.
           </p>
           <p>
-            Each dinner focuses on a different topic, creating space for thought-provoking conversations, shared
-            experiences, new perspectives and a little healthy debate.
+            It is not a retreat, a class or a networking event. Nobody is selling a method. We are interested in the
+            space between what we know, what we believe and what we haven’t quite figured out yet, and we are
+            comfortable staying there for the length of a dinner.
           </p>
           <p>
-            One evening might explore the science of manifestation and the power of the subconscious mind. Another might
-            tackle synchronicity, intuition, consciousness, the nature of reality or the seemingly improbable things that
-            happen to us.
+            Guests are seated by what they are curious about, so the person next to you has probably been wondering
+            about the same thing. Occasionally a guest speaker or a guided experience opens the evening. The rest is
+            conversation, new perspectives and a little healthy debate.
           </p>
           <p>
-            We’ll also occasionally bring in guest speakers, try guided meditations and explore experiences that invite us
-            to look at the world a little differently.
+            No particular beliefs, background or experience required. You don’t have to have all the answers. In fact,
+            questions are encouraged.
           </p>
         </div>
-        <ul className="topics">{TOPICS.map((t) => <li key={t}>{t}</li>)}</ul>
       </div>
 
-      <ol className="steps">
-        <li><h3>No beliefs required</h3><p>No particular beliefs, spiritual background or experience needed. You don’t have to have all the answers. In fact, questions are encouraged.</p></li>
-        <li><h3>The space between</h3><p>We’re interested in the space between what we know, what we believe and what we haven’t quite figured out yet.</p></li>
-        <li><h3>The improbable</h3><p>Because sometimes the most interesting part of life is discovering just how improbable the improbable can be.</p></li>
-      </ol>
-
+      <section className="split">
+        <p className="eyebrow">Why the name</p>
+        <div>
+          <h2 className="statement">You can’t plan magic. <em>You can raise the odds.</em></h2>
+          <p className="body">
+            Put the right people at one table with one good question, and the improbable conversation becomes a little
+            more likely. That is the whole idea. The salons are where it starts.
+          </p>
+        </div>
+      </section>
 
       <div className="closing">
         <h2>Come curious. <em>Leave with something to think about.</em></h2>

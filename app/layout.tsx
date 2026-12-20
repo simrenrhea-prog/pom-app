@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Probability of Magic",
-  description: "A monthly dinner series in New York for curious minds. Each dinner explores a different question: manifestation, synchronicity, intuition, consciousness and the unexplained.",
+  description: "A society for the endlessly curious. Monthly salons in New York: one question, one table, and an evening of unexpected conversation over dinner.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <nav>
             {member ? (
               <>
-                <Link href="/home">Dinners</Link>
+                <Link href="/home">Salons</Link>
                 <Link href="/about">About</Link>
                 <Link href="/connections">Your circle</Link>
                 <Link href="/profile">Profile</Link>
@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <>
                 <Link href="/about">About</Link>
                 <Link href="/signin">Sign in</Link>
-                <Link href="/join" className="button small">Join</Link>
+                <Link href="/join" className="button small">Request a seat</Link>
               </>
             )}
           </nav>

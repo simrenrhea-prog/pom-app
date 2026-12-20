@@ -15,7 +15,7 @@ export function DinnerFields({ dinner }: { dinner?: Dinner }) {
       <label className="field"><span>Date and time</span><input name="starts_at" type="datetime-local" required defaultValue={dinner ? toLocalInput(dinner.starts_at) : undefined} /></label>
       <label className="field"><span>Good to know</span><textarea name="details" rows={3} maxLength={400} defaultValue={dinner?.details} placeholder="For example: order what you like, or come for the drinks and conversation." /></label>
       <label className="field"><span>Guest limit</span><input name="capacity" type="number" min={4} max={64} defaultValue={dinner?.capacity ?? 24} /></label>
-      <p className="hint">Only you see this number. When it’s reached, the dinner shows as full.</p>
+      <p className="hint">Only you see this number. When it’s reached, the salon shows as full.</p>
     </>
   );
 }

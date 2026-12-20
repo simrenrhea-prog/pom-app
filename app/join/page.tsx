@@ -14,9 +14,9 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ e
   const { error } = await searchParams;
   return (
     <div className="narrow">
-      <p className="eyebrow">Join</p>
+      <p className="eyebrow">Request a seat</p>
       <h1>Come <em>curious</em></h1>
-      <p className="lede">Tell us what you’re curious about and we’ll seat you with people who wonder about the same things. Guests at your table see your first name and what you chose. Your email is shared only with mutual matches.</p>
+      <p className="lede">Tell us what you wonder about. It is how we decide who sits with whom. Guests at your table see your first name and what you chose; your email is shared only with mutual matches.</p>
       {error && ERRORS[error] ? <p className="notice error" role="alert">{ERRORS[error]}</p> : null}
       <form action={join} className="form">
         <label className="field"><span>Name</span><input name="name" required maxLength={80} autoComplete="name" /></label>

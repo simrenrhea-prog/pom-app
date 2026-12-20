@@ -23,7 +23,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" /></label>
         <button className="button">Email me a link</button>
       </form>
-      <p className="hint">New here? <Link href="/join">Join instead.</Link></p>
+      <p className="hint">New here? <Link href="/join">Request a seat instead.</Link></p>
       {mailMode() === "console" ? (
         <p className="hint">Development mode: no email is sent. The link is printed in the terminal running the app.</p>
       ) : null}

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { all, one, run, seatDinner, setFacets, transaction, type Dinner } from "@/lib/db";
+import { all, facetsOf, one, run, seatDinner, setFacets, transaction, type Dinner } from "@/lib/db";
 import { FACETS, FACET_KINDS, NEIGHBORHOODS, type Facet } from "@/lib/facets";
 import { consumeToken, issueToken, type PendingJoin } from "@/lib/auth";
 import { baseUrl, mailMode, sendSignInLink } from "@/lib/mail";
@@ -10,10 +10,11 @@ import { endSession, requireHost, requireMember, startSession } from "@/lib/sess
 
 const text = (form: FormData, key: string, max: number) => String(form.get(key) ?? "").trim().slice(0, max);
 
-function readFacets(form: FormData): { facets: Facet[]; evenings: string[] } {
+/** `kept` holds choices a member already has, so ones no longer offered to new members survive an edit. */
+function readFacets(form: FormData, kept: Facet[] = []): { facets: Facet[]; evenings: string[] } {
   const facets: Facet[] = [];
   for (const kind of FACET_KINDS) {
-    const allowed = new Set<string>(FACETS[kind].options);
+    const allowed = new Set<string>([...FACETS[kind].options, ...kept.filter((f) => f.kind === kind).map((f) => f.value)]);
     for (const value of form.getAll(kind)) if (allowed.has(String(value))) facets.push({ kind, value: String(value) });
   }
   return { facets, evenings: [] };
@@ -88,7 +89,7 @@ export async function updateProfile(form: FormData) {
   const member = await requireMember();
   const neighborhood = text(form, "neighborhood", 60);
   const about = text(form, "about", 400);
-  const { facets, evenings } = readFacets(form);
+  const { facets, evenings } = readFacets(form, facetsOf(member.id));
   if (!validNeighborhood(neighborhood) || facets.length === 0) redirect("/profile?error=1");
   transaction(() => {
     run("UPDATE members SET neighborhood = ?, about = ? WHERE id = ?", neighborhood, about, member.id);

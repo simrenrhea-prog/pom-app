@@ -15,10 +15,10 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ e
   return (
     <>
       <p className="eyebrow">Host</p>
-      <h1>Dinners</h1>
+      <h1>Salons</h1>
       <p className="meta">{members} members</p>
       <table className="list">
-        <thead><tr><th>Dinner</th><th>When</th><th>Booked</th><th>Status</th></tr></thead>
+        <thead><tr><th>Salon</th><th>When</th><th>Booked</th><th>Status</th></tr></thead>
         <tbody>
           {dinners.map((d) => (
             <tr key={d.id}>
@@ -32,11 +32,11 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ e
       </table>
 
       <section className="narrow">
-        <h2>Add a dinner</h2>
+        <h2>Add a salon</h2>
         {error ? <p className="notice error" role="alert">Add a title, venue, neighborhood and date.</p> : null}
         <form action={createDinner} className="form">
           <DinnerFields />
-          <button className="button">Add dinner</button>
+          <button className="button">Add salon</button>
         </form>
       </section>
     </>

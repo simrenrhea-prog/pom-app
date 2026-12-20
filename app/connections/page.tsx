@@ -14,7 +14,7 @@ export default async function Connections() {
       <p className="eyebrow">Your circle</p>
       <h1>People who’d see you again, too</h1>
       {circle.length === 0 ? (
-        <p className="empty">No mutual matches yet. After each dinner, tell us who you’d see again. <Link href="/home">Back to dinners</Link></p>
+        <p className="empty">No mutual matches yet. After each salon, tell us who you’d see again. <Link href="/home">Back to salons</Link></p>
       ) : (
         <ul className="cards">
           {circle.map((person) => {
