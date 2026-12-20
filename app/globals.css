@@ -214,3 +214,10 @@ h1.statement { margin-bottom: 32px; }
 .plate figcaption span:first-child { color: var(--ink); }
 .plate + .specs { margin-top: 32px; }
 @media (max-width: 640px) { .plate img { aspect-ratio: 960 / 719; } }
+
+/* About, "Why the name": one small conceptual photograph in the margin */
+.plate.aside { margin: 24px 0 0; }
+.plate.aside img { aspect-ratio: 4 / 5; object-position: 50% 45%; background: #d9d4ca; }
+.plate.aside figcaption span:first-child { color: var(--muted); }
+@media (max-width: 760px) { .plate.aside { margin: 14px 0 12px; } .plate.aside img { aspect-ratio: 5 / 4; } }
+@media (max-width: 640px) { .plate img { aspect-ratio: 4 / 3; } .plate.aside img { aspect-ratio: 5 / 4; } }

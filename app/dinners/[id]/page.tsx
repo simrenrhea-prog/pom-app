@@ -38,9 +38,9 @@ export default async function DinnerPage({ params, searchParams }: { params: Pro
       <figure className="plate">
         <picture>
           <source media="(max-width: 640px)" srcSet="/images/salon-narrow.jpg" width={960} height={719} />
-          <img src="/images/salon-wide.jpg" width={1640} height={702} alt="A dimly lit room at night: small tables, empty chairs and slim lamps glowing in the dark." />
+          <img src="/images/salon-wide.jpg" width={1640} height={702} alt="A long table at night, set for many and lit by candles, with empty chairs along both sides." />
         </picture>
-        <figcaption><span>In the spirit of the evening.</span><span>Photograph: Ivan Benets / Unsplash</span></figcaption>
+        <figcaption><span>In the spirit of the evening.</span><span>Photograph: M F / Unsplash</span></figcaption>
       </figure>
       <dl className="specs">
         <div><dt>Where</dt><dd>{dinner.venue_url ? <a href={dinner.venue_url} target="_blank" rel="noopener noreferrer">{dinner.venue}</a> : dinner.venue}, {dinner.neighborhood}</dd></div>

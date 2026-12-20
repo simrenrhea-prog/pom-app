@@ -39,7 +39,13 @@ export default function About() {
       </div>
 
       <section className="split">
-        <p className="eyebrow">Why the name</p>
+        <div className="label">
+          <p className="eyebrow">Why the name</p>
+          <figure className="plate aside">
+            <img src="/images/about-name.jpg" width={800} height={1200} loading="lazy" alt="A ribbed wine glass on a pale surface in low sun, casting two oval pools of light beside it." />
+            <figcaption><span>Photograph: Mélyna Côté / Unsplash</span></figcaption>
+          </figure>
+        </div>
         <div>
           <h2 className="statement">You can’t plan magic. <em>You can raise the odds.</em></h2>
           <p className="body">
