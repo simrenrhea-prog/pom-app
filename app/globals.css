@@ -206,3 +206,11 @@ h1.statement { margin-bottom: 32px; }
 .split .body + .body { color: var(--ink); }
 .split .body + .lede { margin-top: 24px; }
 @media (max-width: 760px) { .venn-small { width: 72px; margin: 14px 0 8px; } }
+
+/* salon page: one atmospheric photograph. Brand imagery, not the venue. */
+.plate { margin: 40px 0 0; }
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 1640 / 702; object-fit: cover; background: #14110d; }
+.plate figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 12px; font: 500 11px/1.4 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.plate figcaption span:first-child { color: var(--ink); }
+.plate + .specs { margin-top: 32px; }
+@media (max-width: 640px) { .plate img { aspect-ratio: 960 / 719; } }
