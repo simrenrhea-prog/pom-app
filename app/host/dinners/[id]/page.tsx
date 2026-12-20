@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { completeDinner, proposeSeating } from "../../../actions";
+import { completeDinner, proposeSeating, updateDinner } from "../../../actions";
+import { DinnerFields } from "@/components/DinnerFields";
 import { FacetTags } from "@/components/FacetFields";
 import { all, facetsOf, guestsOf, one, type Dinner } from "@/lib/db";
 import type { Facet } from "@/lib/facets";
@@ -17,9 +18,10 @@ function tableThemes(facetLists: Facet[][]): Facet[] {
   return [...counts.values()].filter((c) => c.n >= 2).sort((a, b) => b.n - a.n).map((c) => c.facet);
 }
 
-export default async function HostDinner({ params }: { params: Promise<{ id: string }> }) {
+export default async function HostDinner({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> }) {
   await requireHost();
   const { id } = await params;
+  const { saved, error } = await searchParams;
   const dinner = one<Dinner>("SELECT * FROM dinners WHERE id = ?", Number(id));
   if (!dinner) notFound();
 
@@ -40,6 +42,7 @@ export default async function HostDinner({ params }: { params: Promise<{ id: str
       <h1>{dinner.title}</h1>
       <p className="meta">{dinner.venue}, {dinner.neighborhood} · {guests.length} of {dinner.capacity} booked · {dinner.status === "open" ? "Open" : "Completed"}</p>
 
+      {saved ? <p className="notice" role="status">Saved.</p> : null}
       {dinner.status === "open" ? (
         <div className="actions">
           <form action={proposeSeating}><input type="hidden" name="dinner" value={dinner.id} /><button className="button" disabled={guests.length === 0}>{seated ? "Re-seat by shared curiosity" : "Seat by shared curiosity"}</button></form>
@@ -68,6 +71,18 @@ export default async function HostDinner({ params }: { params: Promise<{ id: str
           );
         })}
       </div>
+
+      {dinner.status === "open" ? (
+        <section className="narrow">
+          <h2>Edit this dinner</h2>
+          {error ? <p className="notice error" role="alert">Add a title, venue, neighborhood and date.</p> : null}
+          <form action={updateDinner} className="form">
+            <input type="hidden" name="dinner" value={dinner.id} />
+            <DinnerFields dinner={dinner} />
+            <button className="button">Save changes</button>
+          </form>
+        </section>
+      ) : null}
     </>
   );
 }

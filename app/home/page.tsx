@@ -16,7 +16,7 @@ function DinnerRow({ d, flag }: { d: Row; flag: string }) {
           <h3>{d.title}</h3>
           {d.theme ? <em>{d.theme}</em> : null}
         </span>
-        <span className="row-side"><span className="flag">{flag}</span>{formatPrice(d.price_cents)}</span>
+        <span className="row-side"><span className="flag">{flag}</span>{d.price_cents > 0 ? formatPrice(d.price_cents) : null}</span>
         <span className="arrow" aria-hidden="true">→</span>
       </Link>
     </li>
@@ -59,7 +59,7 @@ export default async function Home() {
       <section>
         <h2>Coming up</h2>
         {open.length > 0
-          ? <ul className="rows">{open.map((d) => <DinnerRow key={d.id} d={d} flag={d.taken >= d.capacity ? "Full" : `${d.capacity - d.taken} seats left`} />)}</ul>
+          ? <ul className="rows">{open.map((d) => <DinnerRow key={d.id} d={d} flag={d.taken >= d.capacity ? "Full" : "Open"} />)}</ul>
           : <p className="empty">The next dinner hasn’t been announced yet. We hold one a month.</p>}
       </section>
     </>

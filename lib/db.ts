@@ -79,6 +79,10 @@ export function db(): DatabaseSync {
     const conn = new DatabaseSync(path.join(dir, "pom.db"));
     conn.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
     conn.exec(SCHEMA);
+    // Columns added after the first release.
+    const cols = new Set((conn.prepare("PRAGMA table_info(dinners)").all() as { name: string }[]).map((c) => c.name));
+    if (!cols.has("details")) conn.exec("ALTER TABLE dinners ADD COLUMN details TEXT NOT NULL DEFAULT ''");
+    if (!cols.has("venue_url")) conn.exec("ALTER TABLE dinners ADD COLUMN venue_url TEXT NOT NULL DEFAULT ''");
     g.__pomDb = conn;
     seedIfEmpty();
   }
@@ -111,7 +115,7 @@ export function transaction<T>(fn: () => T): T {
 export type Member = { id: number; name: string; email: string; neighborhood: string; about: string; is_host: number };
 export type Dinner = {
   id: number; title: string; theme: string; venue: string; neighborhood: string;
-  starts_at: string; capacity: number; price_cents: number; status: "open" | "completed"; host_id: number | null;
+  starts_at: string; details: string; venue_url: string; capacity: number; price_cents: number; status: "open" | "completed"; host_id: number | null;
 };
 
 export function facetsOf(memberId: number): Facet[] {

@@ -25,6 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {member ? (
               <>
                 <Link href="/home">Dinners</Link>
+                <Link href="/about">About</Link>
                 <Link href="/connections">Your circle</Link>
                 <Link href="/profile">Profile</Link>
                 {member.is_host ? <Link href="/host">Host</Link> : null}
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </>
             ) : (
               <>
+                <Link href="/about">About</Link>
                 <Link href="/signin">Sign in</Link>
                 <Link href="/join" className="button small">Join</Link>
               </>

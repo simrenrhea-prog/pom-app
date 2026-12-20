@@ -36,16 +36,17 @@ export default async function DinnerPage({ params, searchParams }: { params: Pro
       <h1>{dinner.title}</h1>
       {dinner.theme ? <p className="lede">{dinner.theme}</p> : null}
       <dl className="specs">
-        <div><dt>Where</dt><dd>{dinner.venue}, {dinner.neighborhood}</dd></div>
-        <div><dt>Price</dt><dd>{formatPrice(dinner.price_cents)}</dd></div>
-        <div><dt>Seats</dt><dd>{dinner.status === "open" ? (seatsLeft > 0 ? `${seatsLeft} of ${dinner.capacity} left` : "Full") : `${guests.length} guests`}</dd></div>
+        <div><dt>Where</dt><dd>{dinner.venue_url ? <a href={dinner.venue_url} target="_blank" rel="noopener noreferrer">{dinner.venue}</a> : dinner.venue}, {dinner.neighborhood}</dd></div>
+        <div><dt>When</dt><dd>{formatWhen(dinner.starts_at)}</dd></div>
+        {dinner.price_cents > 0 ? <div><dt>Price</dt><dd>{formatPrice(dinner.price_cents)}</dd></div> : null}
       </dl>
+      {dinner.details ? <p className="details">{dinner.details}</p> : null}
 
       {dinner.status === "open" ? (
         <section>
           {me ? (
             <>
-              <p className="notice" role="status">You’re booked{me.table_no ? `, at table ${me.table_no}` : ""}. Payment isn’t connected yet, so nothing has been charged.</p>
+              <p className="notice" role="status">You’re booked{me.table_no ? `, at table ${me.table_no}` : ""}. {dinner.price_cents === 0 ? "There’s no charge to attend." : "Payment isn’t connected yet, so nothing has been charged."}</p>
               <h2>Your common ground</h2>
               {ground.length > 0 ? (
                 <ul className="ground">
@@ -57,7 +58,7 @@ export default async function DinnerPage({ params, searchParams }: { params: Pro
               <form action={cancelBooking}><input type="hidden" name="dinner" value={dinner.id} /><button className="button ghost">Cancel my seat</button></form>
             </>
           ) : seatsLeft > 0 ? (
-            <form action={book}><input type="hidden" name="dinner" value={dinner.id} /><button className="button">Book a seat</button></form>
+            <form action={book}><input type="hidden" name="dinner" value={dinner.id} /><button className="button">{dinner.price_cents === 0 ? "Save me a seat" : "Book a seat"}</button></form>
           ) : <p className="notice">This dinner is full.</p>}
         </section>
       ) : me ? (

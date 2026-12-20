@@ -162,3 +162,4 @@ legend::before { content: counter(part, decimal-leading-zero); font: 500 12px/1 
 .closing { margin-top: 96px; text-align: center; }
 .closing h2 { font-size: clamp(32px, 5vw, 60px); font-style: normal; margin-bottom: 32px; }
 .closing h2 em { display: block; }
+.details { font: italic 20px/1.5 var(--serif); max-width: 34em; margin-top: 24px; }

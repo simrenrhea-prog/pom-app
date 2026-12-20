@@ -149,21 +149,44 @@ export async function saveSeeAgain(form: FormData) {
 
 // ---------- host ----------
 
-export async function createDinner(form: FormData) {
-  const host = await requireHost();
+function readDinner(form: FormData) {
   const title = text(form, "title", 80);
   const theme = text(form, "theme", 120);
   const venue = text(form, "venue", 80);
+  const link = text(form, "venue_url", 300);
+  const venueUrl = /^https?:\/\/\S+$/.test(link) ? link : "";
+  const details = text(form, "details", 400);
   const neighborhood = text(form, "neighborhood", 60);
   const startsAt = new Date(text(form, "starts_at", 40));
-  const capacity = Math.min(Math.max(Number(form.get("capacity")) || 8, 4), 64);
+  const capacity = Math.min(Math.max(Number(form.get("capacity")) || 24, 4), 64);
   const price = Math.min(Math.max(Math.round(Number(form.get("price")) * 100) || 0, 0), 100000);
-  if (!title || !venue || !validNeighborhood(neighborhood) || Number.isNaN(startsAt.getTime())) redirect("/host?error=1");
+  const valid = Boolean(title && venue && validNeighborhood(neighborhood) && !Number.isNaN(startsAt.getTime()));
+  return { valid, title, theme, venue, venueUrl, details, neighborhood, startsAt, capacity, price };
+}
+
+export async function createDinner(form: FormData) {
+  const host = await requireHost();
+  const d = readDinner(form);
+  if (!d.valid) redirect("/host?error=1");
   const id = run(
-    "INSERT INTO dinners (title, theme, venue, neighborhood, starts_at, capacity, price_cents, host_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-    title, theme, venue, neighborhood, startsAt.toISOString(), capacity, price, host.id,
+    "INSERT INTO dinners (title, theme, venue, venue_url, details, neighborhood, starts_at, capacity, price_cents, host_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    d.title, d.theme, d.venue, d.venueUrl, d.details, d.neighborhood, d.startsAt.toISOString(), d.capacity, d.price, host.id,
   ).lastInsertRowid;
+  revalidatePath("/", "layout");
   redirect(`/host/dinners/${id}`);
+}
+
+export async function updateDinner(form: FormData) {
+  await requireHost();
+  const dinner = openDinner(form);
+  const d = readDinner(form);
+  if (!d.valid) redirect(`/host/dinners/${dinner.id}?error=1`);
+  run(
+    "UPDATE dinners SET title = ?, venue = ?, venue_url = ?, details = ?, neighborhood = ?, starts_at = ?, capacity = ? WHERE id = ?",
+    d.title, d.venue, d.venueUrl, d.details, d.neighborhood, d.startsAt.toISOString(), d.capacity, dinner.id,
+  );
+  revalidatePath("/", "layout");
+  redirect(`/host/dinners/${dinner.id}?saved=1`);
 }
 
 export async function proposeSeating(form: FormData) {
